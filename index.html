@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho 2025 - Agro é Forte</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --verde:#2e7d32;
+    --verde-claro:#4caf50;
+    --amarelo:#ffc107;
+    --branco:#ffffff;
+    --cinza:#f5f5f5;
+    --escuro:#1a1a1a;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--cinza);
+    color:#333;
+}
+
+/* MENU */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,.7);
+    backdrop-filter:blur(10px);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+}
+
+.logo{
+    color:white;
+    font-size:1.6rem;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--amarelo);
+}
+
+.menu-btn{
+    display:none;
+    font-size:2rem;
+    color:white;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:800px;
+    animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:var(--amarelo);
+    color:black;
+    padding:15px 35px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:white;
+}
+
+/* SEÇÕES */
+
+section{
+    padding:90px 10%;
+}
+
+.titulo{
+    text-align:center;
+    color:var(--verde);
+    font-size:2.5rem;
+    margin-bottom:50px;
+}
+
+.sobre{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card .icon{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+/* ESTATÍSTICAS */
+
+.stats{
+    background:linear-gradient(135deg,var(--verde),var(--verde-claro));
+    color:white;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.numero{
+    font-size:3rem;
+    font-weight:bold;
+}
+
+/* GALERIA */
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.4s;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* ANIMAÇÃO */
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all .8s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.nav-links{
+    position:absolute;
+    top:70px;
+    left:-100%;
+    width:100%;
+    background:#222;
+    flex-direction:column;
+    text-align:center;
+    padding:20px 0;
+    transition:.4s;
+}
+
+.nav-links.active{
+    left:0;
+}
+
+.menu-btn{
+    display:block;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">🌱 AGRINHO</div>
+
+<ul class="nav-links">
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#forca">Agro Forte</a></li>
+<li><a href="#dados">Dados</a></li>
+<li><a href="#galeria">Galeria</a></li>
+</ul>
+
+<div class="menu-btn">☰</div>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Agro é Forte 🚜</h1>
+<p>
+O campo produz, a cidade cresce e o Brasil se desenvolve.
+Conheça a força do agronegócio e sua importância para o futuro.
+</p>
+
+<a href="#sobre" class="btn">Explorar</a>
+</div>
+</section>
+
+<section id="sobre" class="hidden">
+<h2 class="titulo">Sobre o Agrinho</h2>
+
+<p class="sobre">
+O Programa Agrinho promove educação, cidadania e sustentabilidade.
+O tema "Agro é Forte" destaca a importância do campo para a alimentação,
+a economia, a inovação tecnológica e a preservação ambiental.
+</p>
+</section>
+
+<section id="forca" class="hidden">
+<h2 class="titulo">Por Que o Agro é Forte?</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🌾</div>
+<h3>Produção</h3>
+<p>Alimenta milhões de pessoas todos os dias.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚜</div>
+<h3>Tecnologia</h3>
+<p>Máquinas modernas, drones e agricultura de precisão.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌎</div>
+<h3>Sustentabilidade</h3>
+<p>Uso consciente dos recursos naturais.</p>
+</div>
+
+<div class="card">
+<div class="icon">💼</div>
+<h3>Empregos</h3>
+<p>Gera oportunidades e movimenta a economia.</p>
+</div>
+
+</div>
+</section>
+
+<section id="dados" class="stats hidden">
+
+<h2 class="titulo" style="color:white;">
+O Agro em Números
+</h2>
+
+<div class="stats-grid">
+
+<div>
+<div class="numero" data-target="500">0</div>
+<p>Milhões de toneladas produzidas</p>
+</div>
+
+<div>
+<div class="numero" data-target="100">0</div>
+<p>Países atendidos</p>
+</div>
+
+<div>
+<div class="numero" data-target="20">0</div>
+<p>% do PIB Nacional</p>
+</div>
+
+<div>
+<div class="numero" data-target="1000">0</div>
+<p>Milhares de empregos</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="galeria" class="hidden">
+
+<h2 class="titulo">Galeria do Campo</h2>
+
+<div class="galeria">
+
+<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80">
+
+</div>
+
+</section>
+
+<footer>
+<h3>🌱 Agrinho 2025 - Agro é Forte</h3>
+<p>Educação, sustentabilidade e valorização do campo.</p>
+</footer>
+
+<script>
+// MENU MOBILE
+
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+// ANIMAÇÃO AO ROLAR
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach(el => {
+    observer.observe(el);
+});
+
+// CONTADORES
+
+const counters = document.querySelectorAll(".numero");
+
+const contadorObserver = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+const counter = entry.target;
+const target = +counter.dataset.target;
+
+let count = 0;
+
+const update = () => {
+
+const increment = target / 100;
+
+if(count < target){
+count += increment;
+counter.innerText = Math.floor(count);
+requestAnimationFrame(update);
+}else{
+counter.innerText = target;
+}
+
+};
+
+update();
+
+contadorObserver.unobserve(counter);
+
+}
+
+});
+
+});
+
+counters.forEach(counter => {
+contadorObserver.observe(counter);
+});
+</script>
+
+</body>
+</html>
